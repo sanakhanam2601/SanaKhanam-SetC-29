@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerNest | Internship Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">🚀</span>
+
+            <span>
+                <strong>CareerNest</strong>
+                <small>INTERNSHIP PORTAL</small>
+            </span>
+        </a>
+
+        <div class="side-caption">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">🏠 Dashboard</a>
+
+        <a href="#internships" class="nav-item">💼 Internships</a>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">🌟</div>
+            <strong>Your next opportunity starts here!</strong>
+            <p>Discover, organise and manage internship opportunities in one place.</p>
+        </div>
+
+        <div class="side-footer">
+            CAREERNEST <span>✦</span> ADMIN
+            <br>
+            <small>Spring Boot + MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header" id="dashboard">
+
+            <div>
+                <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+
+                <h1>Internship dashboard</h1>
+
+                <p class="subheading">
+                    Manage opportunities and help talent find their next career step.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="api-status">
+                    <i id="statusDot" class="status-dot pending"></i>
+                    <span id="statusText">Connecting...</span>
+                </div>
+
+                <button class="button primary" id="addBtn">
+                    ＋ Add internship
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card stat-feature">
+
+                <div class="stat-label">
+                    Total internships
+                    <span class="stat-symbol">💼</span>
+                </div>
+
+                <div class="stat-number" id="totalInternships">0</div>
+
+                <div class="stat-note">All available records</div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Companies
+                    <span class="stat-symbol blue">🏢</span>
+                </div>
+
+                <div class="stat-number" id="totalCompanies">0</div>
+
+                <div class="stat-note">Unique companies</div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Remote opportunities
+                    <span class="stat-symbol green">🌐</span>
+                </div>
+
+                <div class="stat-number" id="remoteCount">0</div>
+
+                <div class="stat-note">Work from anywhere</div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Average stipend
+                    <span class="stat-symbol gold">₹</span>
+                </div>
+
+                <div class="stat-number" id="averageStipend">₹0</div>
+
+                <div class="stat-note">Average monthly stipend</div>
+
+            </article>
+
+        </section>
+
+
+        <!-- BANNER -->
+        <section class="welcome-banner">
+
+            <div>
+                <div class="banner-kicker">BUILD YOUR FUTURE TODAY</div>
+
+                <h2>Big opportunities begin with small steps. ✨</h2>
+
+                <p>
+                    Organise internships, explore domains and manage career opportunities.
+                </p>
+            </div>
+
+            <div class="banner-emoji">🎓 💻</div>
+
+        </section>
+
+
+        <!-- INTERNSHIP RECORDS -->
+        <section class="panel" id="internships">
+
+            <div class="panel-heading">
+
+                <div>
+                    <div class="section-kicker">OPPORTUNITY MANAGEMENT</div>
+
+                    <h2>Internship records</h2>
+
+                    <p class="panel-sub">
+                        Add, view, edit and manage internship opportunities.
+                    </p>
+                </div>
+
+                <button class="button soft" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="toolbar">
+
+                <label class="search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search title, company or domain..."
+                    >
+
+                </label>
+
+
+                <select id="workModeFilter">
+
+                    <option value="">All work modes</option>
+
+                </select>
+
+
+                <select id="domainFilter">
+
+                    <option value="">All domains</option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="title-asc">Title A-Z</option>
+
+                    <option value="stipend-desc">Highest stipend</option>
+
+                    <option value="stipend-asc">Lowest stipend</option>
+
+                    <option value="deadline-asc">Nearest deadline</option>
+
+                    <option value="deadline-desc">Latest deadline</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>INTERNSHIP</th>
+                            <th>COMPANY</th>
+                            <th>DOMAIN</th>
+                            <th>DURATION</th>
+                            <th>STIPEND</th>
+                            <th>WORK MODE</th>
+                            <th>DEADLINE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="internshipTableBody">
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Loading internships...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-bottom">
+
+                <span id="recordCount">Showing 0 internships</span>
+
+                <span>Live data from Spring Boot API</span>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            CareerNest <span>✦</span>
+            Internship Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <section class="modal" role="dialog" aria-modal="true">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">INTERNSHIP INFORMATION</div>
+
+                <h2 id="modalTitle">Add new internship</h2>
+
+                <p class="panel-sub">
+                    Enter the opportunity details below.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeBtn">×</button>
+
+        </div>
+
+
+        <form id="internshipForm">
+
+            <input type="hidden" id="internshipId">
+
+
+            <div class="form-grid">
+
+                <label class="field">
+                    Internship title <b>*</b>
+
+                    <input
+                        type="text"
+                        id="internshipTitle"
+                        maxlength="150"
+                        placeholder="e.g. Java Developer Intern"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Company name <b>*</b>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        maxlength="150"
+                        placeholder="e.g. Infosys"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Domain <b>*</b>
+
+                    <select id="domain" required>
+
+                        <option value="">Select domain</option>
+
+                        <option>Java Development</option>
+                        <option>Python Development</option>
+                        <option>Web Development</option>
+                        <option>Full Stack Development</option>
+                        <option>Artificial Intelligence</option>
+                        <option>Machine Learning</option>
+                        <option>Data Science</option>
+                        <option>Cloud Computing</option>
+                        <option>Cyber Security</option>
+                        <option>Data Analytics</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </label>
+
+
+                <label class="field">
+                    Duration (months) <b>*</b>
+
+                    <input
+                        type="number"
+                        id="durationMonths"
+                        min="1"
+                        max="60"
+                        step="1"
+                        placeholder="e.g. 6"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Monthly stipend (₹) <b>*</b>
+
+                    <input
+                        type="number"
+                        id="stipend"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 15000"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Work mode <b>*</b>
+
+                    <select id="workMode" required>
+
+                        <option value="">Select work mode</option>
+
+                        <option>Remote</option>
+                        <option>On-site</option>
+                        <option>Hybrid</option>
+
+                    </select>
+
+                </label>
+
+
+                <label class="field field-full">
+                    Application deadline <b>*</b>
+
+                    <input
+                        type="date"
+                        id="applicationDeadline"
+                        required
+                    >
+
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="button soft" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button primary" id="saveBtn">
+                    Save internship
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- VIEW DETAILS MODAL -->
+<div class="modal-overlay hidden" id="viewOverlay">
+
+    <section class="modal view-modal">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">OPPORTUNITY DETAILS</div>
+
+                <h2>💼 Internship information</h2>
+
+                <p class="panel-sub">
+                    Complete internship record.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeViewBtn">×</button>
+
+        </div>
+
+
+        <div id="viewDetails" class="view-details"></div>
+
+
+        <div class="modal-actions">
+
+            <button type="button" class="button soft" id="closeViewAction">
+                Close
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
